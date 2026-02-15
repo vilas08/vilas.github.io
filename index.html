@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V Vilas | Portfolio</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #8b5cf6;
+            /* Violet */
+            --secondary: #ec4899;
+            /* Pink */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass: rgba(30, 41, 59, 0.7);
+            --border: rgba(148, 163, 184, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background */
+        .ambient-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 50vw;
+            height: 50vw;
+            filter: blur(80px);
+            opacity: 0.4;
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
+        }
+
+        .blob:nth-child(1) {
+            top: -10%;
+            left: -10%;
+            background: var(--primary);
+        }
+
+        .blob:nth-child(2) {
+            bottom: -10%;
+            right: -10%;
+            background: var(--secondary);
+            animation-delay: -5s;
+        }
+
+        @keyframes move {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(20px, -20px) scale(1.1);
+            }
+        }
+
+        /* Container & Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            max-width: 800px;
+        }
+
+        .profile-img-container {
+            position: relative;
+            padding: 5px;
+            /* Border space */
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            /* Circle shape - Required */
+            margin-bottom: 2rem;
+            width: 180px;
+            height: 180px;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            /* Circle shape - Required */
+            border: 4px solid var(--bg-dark);
+            /* Inner border to separate from gradient */
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        h1 span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        /* About Section */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .skill-category {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tag {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--primary);
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Timeline (Education & Experience) */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+        }
+
+        .timeline-desc ul {
+            list-style-position: inside;
+            margin-top: 0.5rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-tech {
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-top: auto;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* Could add hamburger menu if needed */
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Background Elements -->
+<div class="ambient-light">
+    <div class="blob"></div>
+    <div class="blob"></div>
+</div>
+
+<!-- Navigation -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">V Vilas</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <div class="profile-img-container">
+            <!-- Circular Image as requested -->
+            <img src="vilas.jpeg" alt="V Vilas" class="profile-img" title="Replace this with your image">
+        </div>
+        <h1>Hi, I'm <span>V Vilas</span></h1>
+        <div class="subtitle">Computer Science Graduate & Software Engineer</div>
+
+        <div class="contact-info">
+            <a href="mailto:vvilas435@gmail.com" class="contact-item">
+                <span>📧 vvilas435@gmail.com</span>
+            </a>
+            <a href="tel:+917204150652" class="contact-item">
+                <span>📞 +91 7204150652</span>
+            </a>
+            <a href="https://github.com/vilas08" target="_blank" class="contact-item">
+                <span>🔗 github.com/vilas08</span>
+            </a>
+            <a href="https://www.linkedin.com/in/vvilas2003/" target="_blank" class="contact-item">
+                <span>Linkedin</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="about-text">
+            I’m a Computer Science engineering student passionate about building real-world software solutions. I
+            specialize in Java, C++, Python, and full-stack web development, with hands-on experience in backend
+            systems, AI-based applications, and database-driven projects.
+
+            I enjoy solving complex problems, designing efficient architectures, and turning ideas into scalable
+            applications. Always curious about emerging technologies, I continuously explore new tools and
+            frameworks to improve my development skills and build impactful products.
+        </p>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+    <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <!-- Languages -->
+            <div class="skill-card">
+                <div class="skill-category">💻 Languages</div>
+                <div class="skill-list">
+                    <span class="tag">C++</span>
+                    <span class="tag">C</span>
+                    <span class="tag">Java</span>
+                    <span class="tag">MySQL</span>
+                </div>
+            </div>
+
+            <!-- Web Tech -->
+            <div class="skill-card">
+                <div class="skill-category">🌐 Web Technologies</div>
+                <div class="skill-list">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">React.js</span>
+                </div>
+            </div>
+
+            <!-- Tools -->
+            <div class="skill-card">
+                <div class="skill-category">🛠️ Tools & Platforms</div>
+                <div class="skill-list">
+                    <span class="tag">Git</span>
+                    <span class="tag">VS Code</span>
+                    <span class="tag">Eclipse</span>
+                    <span class="tag">Android Studio</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">IntelliJ IDEA</span>
+                </div>
+            </div>
+
+            <!-- Core Concepts -->
+            <div class="skill-card">
+                <div class="skill-category">🧠 Core Concepts</div>
+                <div class="skill-list">
+                    <span class="tag">Data Structures</span>
+                    <span class="tag">Algorithms</span>
+                    <span class="tag">OOPS</span>
+                    <span class="tag">DBMS</span>
+                    <span class="tag">OS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+    <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3 class="project-title">Parking Lot Management System</h3>
+                    <p class="project-desc">Designed and developed a full-stack Parking Lot Management System using
+                        Java,
+                        JDBC, and MySQL to automate vehicle entry, space allocation, and billing processes.
+                        Implemented real-time parking slot tracking with optimized allocation logic,
+                        improving space utilization by 40%. Built modular architecture with exception handling,
+                        role-based access, and dynamic pricing calculation.</p>
+                    <div class="project-tech">Java • MySQL</div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3 class="project-title">Tourist Guide Web Application</h3>
+                    <p class="project-desc">Developed a responsive web application using React.js to provide
+                        detailed destination insights,
+                        interactive maps, and travel planning tools. Integrated RESTful APIs to fetch real-time
+                        location data,
+                        weather updates, and place recommendations. Implemented dynamic routing, state management,
+                        and reusable components
+                        to enhance user experience and performance.</p>
+                    <div class="project-tech">React.js • RESTful APIs</div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3 class="project-title">AI-Powered Smart Intruder Detection</h3>
+                    <p class="project-desc">Developed a real-time surveillance system using Python, OpenCV,
+                        and K-Nearest Neighbors (KNN) to detect and classify unauthorized activity.
+                        Implemented motion detection, feature extraction, and classification logic to distinguish
+                        between normal and suspicious behavior.
+                        Achieved 90% detection accuracy through model tuning and dataset optimization..</p>
+                    <div class="project-tech">Python • OpenCV • KNN</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience">
+    <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-date">2023</div>
+                <h3 class="timeline-title">Frontend Web Development Intern</h3>
+                <div class="timeline-subtitle">Codsoft</div>
+                <div class="timeline-desc">
+                    <ul>
+                        <li>Developed responsive and interactive web interfaces using React.js, HTML, CSS, and
+                            JavaScript.</li>
+                        <li>Collaborated with a cross-functional team to enhance UI/UX and optimize site performance
+                            by 30%.</li>
+                        <li>Applied version control and team workflows using Git and GitHub.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2022</div>
+                <h3 class="timeline-title">Data Analyst Intern</h3>
+                <div class="timeline-subtitle">Celonis</div>
+                <div class="timeline-desc">
+                    <ul>
+                        <li>Utilized Celonis Process Mining tools to analyze workflow inefficiencies.</li>
+                        <li>Designed data visualizations and dashboards, improving process insights by 25%.</li>
+                        <li>Strengthened expertise in SQL querying, data transformation, and process optimization.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Education Section -->
+<section id="education">
+    <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-date">December 2021 – June 2025</div>
+                <h3 class="timeline-title">Bachelor of Engineering in Computer Science and Engineering</h3>
+                <div class="timeline-subtitle">Dayananda Sagar College of Engineering</div>
+                <div class="timeline-desc">CGPA: 8.2</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">July 2021</div>
+                <h3 class="timeline-title">II PUC</h3>
+                <div class="timeline-subtitle">Marikamba PU College</div>
+                <div class="timeline-desc">Percentage: 80%</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">April 2019</div>
+                <h3 class="timeline-title">SSLC (Class X)</h3>
+                <div class="timeline-subtitle">Marikamba High School</div>
+                <div class="timeline-desc">Percentage: 85%</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications">
+    <div class="container">
+        <h2 class="section-title">Certifications</h2>
+        <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="skill-card" style="text-align: center;">Procoess Mining & Data Visualization (Celonis)</div>
+            <div class="skill-card" style="text-align: center;">Front-end Web Development (Codsoft)</div>
+            <div class="skill-card" style="text-align: center;">Cloud Foundations (Great Learning)</div>
+            <div class="skill-card" style="text-align: center;">AWS Cloud Practitioner (AWS)</div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact & Footer -->
+<footer id="contact">
+    <div class="container">
+        <h2>Get In Touch</h2>
+        <div class="contact-info" style="justify-content: center; margin-top: 2rem;">
+            <a href="mailto:vvilas435@gmail.com" class="contact-item">vvilas435@gmail.com</a>
+            <a href="https://github.com/vilas08" class="contact-item">GitHub</a>
+            <a href="https://www.linkedin.com/in/vilas-v-08/" class="contact-item">LinkedIn</a>
+        </div>
+        <p style="margin-top: 3rem;">© 2026 V Vilas. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+
+</html>
